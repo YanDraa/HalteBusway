@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d42eba19eb20f4d693d93123eb24d70b {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_d42eba19eb20f4d693d93123eb24d70b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d42eba19eb20f4d693d93123eb24d70b = L.map(
+                "map_d42eba19eb20f4d693d93123eb24d70b",
+                {
+                    center: [-6.230103687309029, 106.8291884591552],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_d42eba19eb20f4d693d93123eb24d70b);
+
+            
+
+        
+    
+            var tile_layer_0fb29420dbe472befc8681776d74b416 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0fb29420dbe472befc8681776d74b416.addTo(map_d42eba19eb20f4d693d93123eb24d70b);
+        
+    
+            map_d42eba19eb20f4d693d93123eb24d70b.fitBounds(
+                [[-6.3707206878933285, 106.68621083266395], [-6.08948668672473, 106.97216608564645]],
+                {}
+            );
+        
+    
+        function geo_json_5a15d1abdfae93bcf3e554e996416e34_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#495057", "fillColor": "#dee2e6", "fillOpacity": 0.35, "weight": 1.5};
+            }
+        }
+        function geo_json_5a15d1abdfae93bcf3e554e996416e34_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_5a15d1abdfae93bcf3e554e996416e34_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 2,
+};
+            
+            let style = geo_json_5a15d1abdfae93bcf3e554e996416e34_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_5a15d1abdfae93bcf3e554e996416e34_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_5a15d1abdfae93bcf3e554e996416e34.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_5a15d1abdfae93bcf3e554e996416e34_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_5a15d1abdfae93bcf3e554e996416e34 = L.geoJson(null, {
+                onEachFeature: geo_json_5a15d1abdfae93bcf3e554e996416e34_onEachFeature,
+            
+                style: geo_json_5a15d1abdfae93bcf3e554e996416e34_styler,
+                pointToLayer: geo_json_5a15d1abdfae93bcf3e554e996416e34_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_5a15d1abdfae93bcf3e554e996416e34_add (data) {
+            geo_json_5a15d1abdfae93bcf3e554e996416e34
+                .addData(data);
+        }
+            geo_json_5a15d1abdfae93bcf3e554e996416e34_add({"bbox": [106.68621083266395, -6.3707206878933285, 106.97216608564645, -6.08948668672473], "features": [{"bbox": [106.73730076275258, -6.365512650834651, 106.86627733762245, -6.20273781985525], "geometry": {"coordinates": [[[106.84903100913517, -6.207567090582388], [106.85756145118265, -6.2122069781437546], [106.85626334043629, -6.216184024624927], [106.86219756099105, -6.217793781533973], [106.86535011566076, -6.2233805849241906], [106.86349567173741, -6.231334677886535], [106.86627733762245, -6.2341754253730866], [106.86377383832591, -6.237205556025408], [106.86201211659872, -6.2461065648166025], [106.86405200491441, -6.249326078634694], [106.85793233996732, -6.252640284035671], [106.86052856146003, -6.2576589379285785], [106.85941589510601, -6.262204133907061], [106.85533611847461, -6.266181180388234], [106.85385256333592, -6.271957366944221], [106.84903100913517, -6.276691946088474], [106.84745473180031, -6.283036282141772], [106.84801106497733, -6.287581478120255], [106.85385256333592, -6.290232842441036], [106.85070000866621, -6.295819645831254], [106.85468706310144, -6.303300280879173], [106.85811778435965, -6.305099420953989], [106.85561428506311, -6.3137163549965285], [106.85116361964704, -6.314757962408264], [106.83827523437968, -6.320723532130022], [106.84152051124556, -6.323658971199459], [106.8396660673222, -6.335211344311435], [106.84096417806855, -6.341934446696273], [106.83799706779116, -6.341176914033193], [106.83781162339884, -6.346669025840526], [106.83910973414518, -6.351877062899203], [106.83595717947547, -6.354528427219985], [106.82733401523184, -6.356895716792111], [106.82167796126558, -6.355570034631721], [106.81592918510316, -6.356043492546146], [106.81240574164876, -6.361630295936363], [106.80934590917522, -6.36418696867426], [106.80294807763961, -6.36342943601118], [106.79961007857756, -6.365512650834651], [106.79469580218066, -6.36494450133734], [106.79247046947262, -6.3595470811128925], [106.79395402461131, -6.351119530236123], [106.79256319166879, -6.3479947080009165], [106.79664296830019, -6.346479642674756], [106.79970280077373, -6.342123829862043], [106.79914646759673, -6.333980353733929], [106.80341168862046, -6.330003307252757], [106.80406074399363, -6.3253634196913895], [106.80702785427101, -6.322238597456183], [106.80767690964419, -6.31750401831193], [106.80535885473999, -6.315231420322689], [106.78004569518609, -6.316651794065965], [106.7768004183202, -6.315231420322689], [106.77336969706198, -6.309265850600931], [106.77503869659301, -6.303394972462058], [106.77225703070796, -6.299133851232231], [106.76762092089956, -6.295630262665484], [106.76687914333021, -6.2872974033716], [106.76066675618695, -6.284646039050818], [106.76224303352181, -6.277828245083095], [106.75714331273257, -6.277828245083095], [106.75667970175172, -6.274419348099233], [106.75157998096248, -6.274608731265003], [106.75028187021613, -6.271862675361336], [106.75417620245518, -6.2678856288801645], [106.75139453657015, -6.260783760163785], [106.75426892465136, -6.2575642463456935], [106.75306353610117, -6.24998891971489], [106.74805653750809, -6.250083611297775], [106.74666570456556, -6.247242863811223], [106.7486128706851, -6.240898527757925], [106.74703659335023, -6.236448023362327], [106.74388403868052, -6.236258640196557], [106.74434764966136, -6.229156771480179], [106.73730076275258, -6.223664659672846], [106.74165870597248, -6.223001818592651], [106.76011042300995, -6.2231912017584206], [106.7657664769762, -6.222338977512456], [106.76697186552639, -6.225179724999006], [106.77846941785123, -6.224800958667466], [106.77772764028188, -6.213532660304145], [106.78356913864047, -6.2122069781437546], [106.7831982498558, -6.206714866336422], [106.79237774727645, -6.207756473748158], [106.79682841269252, -6.218172547865513], [106.79580846853467, -6.229251463063064], [106.79988824516607, -6.228683313565754], [106.81861812879202, -6.214384884550111], [106.82177068346175, -6.208798081159893], [106.82269790542342, -6.20273781985525], [106.83688440143715, -6.205389184176031], [106.84606389885779, -6.208514006411238], [106.84903100913517, -6.207567090582388]]], "type": "Polygon"}, "id": "0", "properties": {"Jumlah Penduduk": 2235606, "__folium_color": "#dee2e6", "id": "31-71", "kabkot": "Jakarta Selatan", "provinsi": "Jakarta"}, "type": "Feature"}, {"bbox": [106.83827523437968, -6.3707206878933285, 106.97188791905795, -6.154634495749645], "geometry": {"coordinates": [[[106.97188791905795, -6.154634495749645], [106.97096069709626, -6.162399205546219], [106.97179519686178, -6.180958755791688], [106.96956986415374, -6.194973110058676], [106.9670663648572, -6.199234231288504], [106.96623186509169, -6.206904249502192], [106.96289386602963, -6.211449445480675], [106.95899953379057, -6.21286981922395], [106.95575425692469, -6.219498230025904], [106.95083998052777, -6.219119463694364], [106.94861464781974, -6.222244285929571], [106.94546209315003, -6.236826789693868], [106.94351492703049, -6.238625929768684], [106.94388581581516, -6.252356209287016], [106.94082598334163, -6.253492508281637], [106.92942115321294, -6.253208433532982], [106.92209609971566, -6.253871274613177], [106.92061254457697, -6.25036768604643], [106.91625460135707, -6.252450900869901], [106.91569826818007, -6.258416470591659], [106.90994949201763, -6.257943012677234], [106.90438616024755, -6.262204133907061], [106.90522066001306, -6.270347610035175], [106.90865138127128, -6.271957366944221], [106.90892954785978, -6.285592954879669], [106.91041310299848, -6.287013328622945], [106.91050582519465, -6.294209888922208], [106.911803935941, -6.298092243820495], [106.91523465719922, -6.29705063640876], [106.91940715602678, -6.300743608141277], [106.92172521093099, -6.304910037788219], [106.92014893359612, -6.311633140173058], [106.922837877285, -6.3142845044938385], [106.91912898943828, -6.3251740365256195], [106.92098343336164, -6.330950223081608], [106.91949987822295, -6.338620241295296], [106.91644004574941, -6.3483734743324565], [106.91773815649576, -6.350172614407272], [106.9146783240222, -6.357653249455192], [106.91430743523753, -6.365512650834651], [106.9059624375824, -6.360967454856168], [106.90197538314717, -6.368826856235628], [106.89576299600391, -6.3707206878933285], [106.88380183269823, -6.366743641412157], [106.87146978060787, -6.3600205390273175], [106.87388055770823, -6.356327567294801], [106.87100616962702, -6.352729287145169], [106.86219756099105, -6.357369174706537], [106.86025039487151, -6.353770894556905], [106.85561428506311, -6.352350520813629], [106.8565415070248, -6.347142483754951], [106.85394528553209, -6.342976054108009], [106.84699112081948, -6.338052091797986], [106.84606389885779, -6.342029138279158], [106.84096417806855, -6.341934446696273], [106.8396660673222, -6.335211344311435], [106.84152051124556, -6.323658971199459], [106.83827523437968, -6.320723532130022], [106.85116361964704, -6.314757962408264], [106.85561428506311, -6.3137163549965285], [106.85811778435965, -6.305099420953989], [106.85468706310144, -6.303300280879173], [106.85070000866621, -6.295819645831254], [106.85385256333592, -6.290232842441036], [106.84801106497733, -6.287581478120255], [106.84745473180031, -6.283036282141772], [106.84903100913517, -6.276691946088474], [106.85385256333592, -6.271957366944221], [106.85533611847461, -6.266181180388234], [106.85941589510601, -6.262204133907061], [106.86052856146003, -6.2576589379285785], [106.85793233996732, -6.252640284035671], [106.86405200491441, -6.249326078634694], [106.86201211659872, -6.2461065648166025], [106.86377383832591, -6.237205556025408], [106.86627733762245, -6.2341754253730866], [106.86349567173741, -6.231334677886535], [106.86535011566076, -6.2233805849241906], [106.86219756099105, -6.217793781533973], [106.85626334043629, -6.216184024624927], [106.85756145118265, -6.2122069781437546], [106.84903100913517, -6.207567090582388], [106.85366711894358, -6.206525483170652], [106.85496522968994, -6.202359053523709], [106.85153450843171, -6.201317446111974], [106.8617339500102, -6.193836811064055], [106.86516467126843, -6.192605820486549], [106.87499322406225, -6.192321745737894], [106.87610589041627, -6.175656027150126], [106.87879483410515, -6.166470943610276], [106.89121960839168, -6.173288737578], [106.89641205137708, -6.178023316722252], [106.9016044943625, -6.1785914662195625], [106.9100422142138, -6.182473821117849], [106.92246698850033, -6.183136662198045], [106.92033437798847, -6.169785149011252], [106.92181793312716, -6.162588588711989], [106.93554081816004, -6.158516850647931], [106.94017692796845, -6.15529733682984], [106.94416398240368, -6.155013262081185], [106.94434942679601, -6.162967355043529], [106.95158175809712, -6.163346121375069], [106.95436342398217, -6.157569934819081], [106.9580723118289, -6.158990308562357], [106.95974131135992, -6.1556761031613805], [106.96289386602963, -6.1563389442415755], [106.97188791905795, -6.154634495749645]]], "type": "Polygon"}, "id": "1", "properties": {"Jumlah Penduduk": 3079618, "__folium_color": "#dee2e6", "id": "31-72", "kabkot": "Jakarta Timur", "provinsi": "Jakarta"}, "type": "Feature"}, {"bbox": [106.79237774727645, -6.229251463063064, 106.87879483410515, -6.135317412841094], "geometry": {"coordinates": [[[106.87879483410515, -6.166470943610276], [106.87610589041627, -6.175656027150126], [106.87499322406225, -6.192321745737894], [106.86516467126843, -6.192605820486549], [106.8617339500102, -6.193836811064055], [106.85153450843171, -6.201317446111974], [106.85496522968994, -6.202359053523709], [106.85366711894358, -6.206525483170652], [106.84903100913517, -6.207567090582388], [106.84606389885779, -6.208514006411238], [106.83688440143715, -6.205389184176031], [106.82269790542342, -6.20273781985525], [106.82177068346175, -6.208798081159893], [106.81861812879202, -6.214384884550111], [106.79988824516607, -6.228683313565754], [106.79580846853467, -6.229251463063064], [106.79682841269252, -6.218172547865513], [106.79237774727645, -6.207756473748158], [106.79692113488869, -6.204536959930066], [106.80508068815149, -6.195635951138871], [106.80712057646718, -6.188912848754033], [106.81064401992157, -6.188723465588263], [106.80962407576372, -6.179348998882642], [106.80025913395075, -6.165997485695851], [106.79812652343888, -6.161357598134483], [106.80202085567794, -6.160221299139863], [106.80470979936682, -6.161831056048909], [106.82028712832306, -6.159558458059667], [106.82779762621267, -6.162115130797564], [106.82631407107398, -6.14705916911884], [106.8213070724809, -6.136832478167255], [106.83067201429388, -6.135317412841094], [106.8315065140594, -6.140809524648428], [106.83846067877201, -6.141851132060163], [106.8440240105421, -6.1449759542953695], [106.84124234465705, -6.151036215600013], [106.84356039956126, -6.153687579920794], [106.85663422922096, -6.151793748263093], [106.87703311237794, -6.16353550454084], [106.87879483410515, -6.166470943610276]]], "type": "Polygon"}, "id": "2", "properties": {"Jumlah Penduduk": 1049314, "__folium_color": "#dee2e6", "id": "31-73", "kabkot": "Jakarta Pusat", "provinsi": "Jakarta"}, "type": "Feature"}, {"bbox": [106.68621083266395, -6.225179724999006, 106.82779762621267, -6.095641639612259], "geometry": {"coordinates": [[[106.8213070724809, -6.136832478167255], [106.82631407107398, -6.14705916911884], [106.82779762621267, -6.162115130797564], [106.82028712832306, -6.159558458059667], [106.80470979936682, -6.161831056048909], [106.80202085567794, -6.160221299139863], [106.79812652343888, -6.161357598134483], [106.80025913395075, -6.165997485695851], [106.80962407576372, -6.179348998882642], [106.81064401992157, -6.188723465588263], [106.80712057646718, -6.188912848754033], [106.80508068815149, -6.195635951138871], [106.79692113488869, -6.204536959930066], [106.79237774727645, -6.207756473748158], [106.7831982498558, -6.206714866336422], [106.78356913864047, -6.2122069781437546], [106.77772764028188, -6.213532660304145], [106.77846941785123, -6.224800958667466], [106.76697186552639, -6.225179724999006], [106.7657664769762, -6.222338977512456], [106.76011042300995, -6.2231912017584206], [106.74165870597248, -6.223001818592651], [106.73730076275258, -6.223664659672846], [106.72700859897792, -6.224327500753041], [106.71764365716494, -6.224138117587271], [106.71755093496877, -6.219782304774559], [106.72014715646148, -6.209555613822974], [106.72367059991586, -6.208135240079698], [106.72404148870054, -6.191564213074814], [106.7169018795956, -6.193079278400975], [106.71708732398793, -6.186734942347677], [106.71013315927532, -6.181716288454769], [106.68945610952983, -6.173099354412229], [106.6892706651375, -6.161736364466023], [106.68787983219497, -6.160031915974092], [106.6875089434103, -6.147722010199036], [106.68621083266395, -6.143082122637669], [106.69168144223786, -6.136453711835715], [106.68713805462562, -6.128594310456256], [106.68973427611833, -6.1212083669912225], [106.68899249854898, -6.114201189857728], [106.69613210765394, -6.112970199280222], [106.69789382938113, -6.1108869844567515], [106.69344316396506, -6.10709932114135], [106.68917794294133, -6.10653117164404], [106.6875089434103, -6.096872630189765], [106.70215905040486, -6.096777938606879], [106.71096765904083, -6.095641639612259], [106.71449110249523, -6.0991452281790055], [106.7171800461841, -6.104637339986338], [106.72747220995876, -6.11761008684159], [106.73322098612118, -6.123196890231808], [106.74388403868052, -6.129446534702222], [106.75083820339313, -6.134465188595129], [106.76817725407658, -6.140714833065543], [106.77550230757386, -6.141661748894393], [106.77707858490871, -6.1441237300494045], [106.80053730053925, -6.141851132060163], [106.80016641175457, -6.135601487589749], [106.80313352203196, -6.1327607401031985], [106.81500196314147, -6.130204067365302], [106.81676368486868, -6.137021861333025], [106.8213070724809, -6.136832478167255]]], "type": "Polygon"}, "id": "3", "properties": {"Jumlah Penduduk": 2470054, "__folium_color": "#dee2e6", "id": "31-74", "kabkot": "Jakarta Barat", "provinsi": "Jakarta"}, "type": "Feature"}, {"bbox": [106.71096765904083, -6.183136662198045, 106.97216608564645, -6.08948668672473], "geometry": {"coordinates": [[[106.97188791905795, -6.154634495749645], [106.96289386602963, -6.1563389442415755], [106.95974131135992, -6.1556761031613805], [106.9580723118289, -6.158990308562357], [106.95436342398217, -6.157569934819081], [106.95158175809712, -6.163346121375069], [106.94434942679601, -6.162967355043529], [106.94416398240368, -6.155013262081185], [106.94017692796845, -6.15529733682984], [106.93554081816004, -6.158516850647931], [106.92181793312716, -6.162588588711989], [106.92033437798847, -6.169785149011252], [106.92246698850033, -6.183136662198045], [106.9100422142138, -6.182473821117849], [106.9016044943625, -6.1785914662195625], [106.89641205137708, -6.178023316722252], [106.89121960839168, -6.173288737578], [106.87879483410515, -6.166470943610276], [106.87703311237794, -6.16353550454084], [106.85663422922096, -6.151793748263093], [106.84356039956126, -6.153687579920794], [106.84124234465705, -6.151036215600013], [106.8440240105421, -6.1449759542953695], [106.83846067877201, -6.141851132060163], [106.8315065140594, -6.140809524648428], [106.83067201429388, -6.135317412841094], [106.8213070724809, -6.136832478167255], [106.81676368486868, -6.137021861333025], [106.81500196314147, -6.130204067365302], [106.80313352203196, -6.1327607401031985], [106.80016641175457, -6.135601487589749], [106.80053730053925, -6.141851132060163], [106.77707858490871, -6.1441237300494045], [106.77550230757386, -6.141661748894393], [106.76817725407658, -6.140714833065543], [106.75083820339313, -6.134465188595129], [106.74388403868052, -6.129446534702222], [106.73322098612118, -6.123196890231808], [106.72747220995876, -6.11761008684159], [106.7171800461841, -6.104637339986338], [106.71449110249523, -6.0991452281790055], [106.71096765904083, -6.095641639612259], [106.72404148870054, -6.08948668672473], [106.73136654219782, -6.096777938606879], [106.73989698424529, -6.101796592499787], [106.74481126064221, -6.102175358831327], [106.7468511489579, -6.0999027608420855], [106.7573287571249, -6.103879807323258], [106.76270664450266, -6.103595732574603], [106.76595192136854, -6.101039059836706], [106.77160797533479, -6.104921414734994], [106.78245647228646, -6.108614386467511], [106.79033785896075, -6.1080462369702], [106.78959608139141, -6.100660293505166], [106.79033785896075, -6.093558424788787], [106.79339769143431, -6.092422125794167], [106.79701385708486, -6.094126574286098], [106.79608663512317, -6.108898461216166], [106.80053730053925, -6.108425003301741], [106.80229902226644, -6.102364741997097], [106.8044316327783, -6.101985975665557], [106.80739874305569, -6.114674647772153], [106.80962407576372, -6.120261451162372], [106.81648551828016, -6.119882684830832], [106.8172272958495, -6.114864030937924], [106.8233469607966, -6.11723132051005], [106.82881757037053, -6.11723132051005], [106.82937390354753, -6.120166759579487], [106.83456634653295, -6.1215871333227625], [106.8437458439536, -6.121113675408337], [106.85385256333592, -6.118367619504671], [106.86340294954124, -6.112117975034257], [106.87286061355039, -6.104353265237683], [106.87749672335879, -6.101891284082672], [106.88259644414804, -6.094978798532063], [106.88222555536336, -6.106341788478269], [106.88380183269823, -6.106436480061154], [106.8841727214829, -6.096493863858224], [106.89094144180316, -6.097251396521305], [106.89066327521466, -6.10672055480981], [106.8923322747457, -6.106815246392695], [106.8926104413342, -6.09734608810419], [106.90447888244371, -6.097819546018615], [106.90716782613259, -6.104069190489028], [106.90930043664446, -6.0989558450132355], [106.92580498756239, -6.100092144007856], [106.92645404293556, -6.09810362076727], [106.95899953379057, -6.093842499537443], [106.96901353097674, -6.090717677302236], [106.96873536438822, -6.0998080692592005], [106.97040436391926, -6.104542648403453], [106.96966258634991, -6.120640217493912], [106.97068253050776, -6.139862608819577], [106.97216608564645, -6.1445024963809445], [106.97188791905795, -6.154634495749645]]], "type": "Polygon"}, "id": "4", "properties": {"Jumlah Penduduk": 1808985, "__folium_color": "#dee2e6", "id": "31-75", "kabkot": "Jakarta Utara", "provinsi": "Jakarta"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_5a15d1abdfae93bcf3e554e996416e34.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["kabkot", "Jumlah Penduduk"];
+    let aliases = ["Kota Administrasi", "Jumlah Penduduk (2023)"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_5a15d1abdfae93bcf3e554e996416e34.addTo(map_d42eba19eb20f4d693d93123eb24d70b);
+        
+    
+        function geo_json_1e72addeb34beccfd5133860209099c9_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1d3557", "fillColor": "#1d3557", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_1e72addeb34beccfd5133860209099c9_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_1e72addeb34beccfd5133860209099c9_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6,
+};
+            
+            let style = geo_json_1e72addeb34beccfd5133860209099c9_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_1e72addeb34beccfd5133860209099c9_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_1e72addeb34beccfd5133860209099c9.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_1e72addeb34beccfd5133860209099c9_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_1e72addeb34beccfd5133860209099c9 = L.geoJson(null, {
+                onEachFeature: geo_json_1e72addeb34beccfd5133860209099c9_onEachFeature,
+            
+                style: geo_json_1e72addeb34beccfd5133860209099c9_styler,
+                pointToLayer: geo_json_1e72addeb34beccfd5133860209099c9_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_1e72addeb34beccfd5133860209099c9_add (data) {
+            geo_json_1e72addeb34beccfd5133860209099c9
+                .addData(data);
+        }
+            geo_json_1e72addeb34beccfd5133860209099c9_add({"bbox": [106.72636, -6.30499, 106.89273, -6.1156], "features": [{"bbox": [106.8009, -6.2435, 106.8009, -6.2435], "geometry": {"coordinates": [106.8009, -6.2435], "type": "Point"}, "id": "0", "properties": {"In": 1, "Lat": -6.2435, "Lokasi": "Jakarta Selatan", "Long": 106.8009, "Nama Halte": "Blok M", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.798413, -6.239874, 106.798413, -6.239874], "geometry": {"coordinates": [106.798413, -6.239874], "type": "Point"}, "id": "1", "properties": {"In": 1, "Lat": -6.239874, "Lokasi": "Jakarta Selatan", "Long": 106.798413, "Nama Halte": "CSW", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8015, -6.2274, 106.8015, -6.2274], "geometry": {"coordinates": [106.8015, -6.2274], "type": "Point"}, "id": "2", "properties": {"In": 1, "Lat": -6.2274, "Lokasi": "Jakarta Selatan", "Long": 106.8015, "Nama Halte": "Bundaran Senayan", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8057, -6.2242, 106.8057, -6.2242], "geometry": {"coordinates": [106.8057, -6.2242], "type": "Point"}, "id": "3", "properties": {"In": 1, "Lat": -6.2242, "Lokasi": "Jakarta Selatan", "Long": 106.8057, "Nama Halte": "Gelora Bung Karno", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8098, -6.2214, 106.8098, -6.2214], "geometry": {"coordinates": [106.8098, -6.2214], "type": "Point"}, "id": "4", "properties": {"In": 0, "Lat": -6.2214, "Lokasi": "Jakarta Selatan", "Long": 106.8098, "Nama Halte": "Polda Metro Jaya", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8222, -6.2056, 106.8222, -6.2056], "geometry": {"coordinates": [106.8222, -6.2056], "type": "Point"}, "id": "5", "properties": {"In": 1, "Lat": -6.2056, "Lokasi": "Jakarta Selatan", "Long": 106.8222, "Nama Halte": "Dukuh Atas", "Out": 0, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.823, -6.1986, 106.823, -6.1986], "geometry": {"coordinates": [106.823, -6.1986], "type": "Point"}, "id": "6", "properties": {"In": 1, "Lat": -6.1986, "Lokasi": "Jakarta Pusat", "Long": 106.823, "Nama Halte": "Tosari", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.823016, -6.193605, 106.823016, -6.193605], "geometry": {"coordinates": [106.823016, -6.193605], "type": "Point"}, "id": "7", "properties": {"In": 0, "Lat": -6.193605, "Lokasi": "Jakarta Pusat", "Long": 106.823016, "Nama Halte": "Bundaran HI", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.82297, -6.18797, 106.82297, -6.18797], "geometry": {"coordinates": [106.82297, -6.18797], "type": "Point"}, "id": "8", "properties": {"In": 1, "Lat": -6.18797, "Lokasi": "Jakarta Pusat", "Long": 106.82297, "Nama Halte": "MH Thamrin", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8228, -6.176, 106.8228, -6.176], "geometry": {"coordinates": [106.8228, -6.176], "type": "Point"}, "id": "9", "properties": {"In": 0, "Lat": -6.176, "Lokasi": "Jakarta Pusat", "Long": 106.8228, "Nama Halte": "Monas", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8203, -6.1656, 106.8203, -6.1656], "geometry": {"coordinates": [106.8203, -6.1656], "type": "Point"}, "id": "10", "properties": {"In": 0, "Lat": -6.1656, "Lokasi": "Jakarta Pusat", "Long": 106.8203, "Nama Halte": "Harmoni", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8166, -6.1492, 106.8166, -6.1492], "geometry": {"coordinates": [106.8166, -6.1492], "type": "Point"}, "id": "11", "properties": {"In": 0, "Lat": -6.1492, "Lokasi": "Jakarta Barat", "Long": 106.8166, "Nama Halte": "Olimo", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.814897, -6.136923, 106.814897, -6.136923], "geometry": {"coordinates": [106.814897, -6.136923], "type": "Point"}, "id": "12", "properties": {"In": 1, "Lat": -6.136923, "Lokasi": "Jakarta Barat", "Long": 106.814897, "Nama Halte": "Kota", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.823, -6.1827, 106.823, -6.1827], "geometry": {"coordinates": [106.823, -6.1827], "type": "Point"}, "id": "13", "properties": {"In": 0, "Lat": -6.1827, "Lokasi": "Jakarta Pusat", "Long": 106.823, "Nama Halte": "Kebon Sirih", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.89273, -6.17471, 106.89273, -6.17471], "geometry": {"coordinates": [106.89273, -6.17471], "type": "Point"}, "id": "14", "properties": {"In": 1, "Lat": -6.17471, "Lokasi": "Jakarta Utara", "Long": 106.89273, "Nama Halte": "Pulomas", "Out": 0, "Rute": "2", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.830707, -6.168042, 106.830707, -6.168042], "geometry": {"coordinates": [106.830707, -6.168042], "type": "Point"}, "id": "15", "properties": {"In": 0, "Lat": -6.168042, "Lokasi": "Jakarta Pusat", "Long": 106.830707, "Nama Halte": "Juanda", "Out": 1, "Rute": "2", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.82814, -6.16766, 106.82814, -6.16766], "geometry": {"coordinates": [106.82814, -6.16766], "type": "Point"}, "id": "16", "properties": {"In": 0, "Lat": -6.16766, "Lokasi": "Jakarta Pusat", "Long": 106.82814, "Nama Halte": "Pecenongan", "Out": 1, "Rute": "2", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.826324, -6.180488, 106.826324, -6.180488], "geometry": {"coordinates": [106.826324, -6.180488], "type": "Point"}, "id": "17", "properties": {"In": 1, "Lat": -6.180488, "Lokasi": "Jakarta Pusat", "Long": 106.826324, "Nama Halte": "Balai Kota", "Out": 1, "Rute": "2", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.72636, -6.15394, 106.72636, -6.15394], "geometry": {"coordinates": [106.72636, -6.15394], "type": "Point"}, "id": "18", "properties": {"In": 1, "Lat": -6.15394, "Lokasi": "Jakarta Barat", "Long": 106.72636, "Nama Halte": "Rawa Buaya", "Out": 1, "Rute": "3", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.786558, -6.166513, 106.786558, -6.166513], "geometry": {"coordinates": [106.786558, -6.166513], "type": "Point"}, "id": "19", "properties": {"In": 0, "Lat": -6.166513, "Lokasi": "Jakarta Barat", "Long": 106.786558, "Nama Halte": "Jelambar", "Out": 1, "Rute": "3", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.79032, -6.16662, 106.79032, -6.16662], "geometry": {"coordinates": [106.79032, -6.16662], "type": "Point"}, "id": "20", "properties": {"In": 0, "Lat": -6.16662, "Lokasi": "Jakarta Barat", "Long": 106.79032, "Nama Halte": "Grogol 1", "Out": 0, "Rute": "3", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.834776, -6.166062, 106.834776, -6.166062], "geometry": {"coordinates": [106.834776, -6.166062], "type": "Point"}, "id": "21", "properties": {"In": 0, "Lat": -6.166062, "Lokasi": "Jakarta Pusat", "Long": 106.834776, "Nama Halte": "Pasar Baru", "Out": 0, "Rute": "3", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.89167, -6.19346, 106.89167, -6.19346], "geometry": {"coordinates": [106.89167, -6.19346], "type": "Point"}, "id": "22", "properties": {"In": 0, "Lat": -6.19346, "Lokasi": "Jakarta Timur", "Long": 106.89167, "Nama Halte": "Pemuda Rawamangun", "Out": 1, "Rute": "4", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.840794, -6.207517, 106.840794, -6.207517], "geometry": {"coordinates": [106.840794, -6.207517], "type": "Point"}, "id": "23", "properties": {"In": 0, "Lat": -6.207517, "Lokasi": "Jakarta Selatan", "Long": 106.840794, "Nama Halte": "Pasar Rumput", "Out": 0, "Rute": "4", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.82356, -6.20431, 106.82356, -6.20431], "geometry": {"coordinates": [106.82356, -6.20431], "type": "Point"}, "id": "24", "properties": {"In": 0, "Lat": -6.20431, "Lokasi": "Jakarta Selatan", "Long": 106.82356, "Nama Halte": "Galunggung", "Out": 0, "Rute": "4", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8303, -6.1276, 106.8303, -6.1276], "geometry": {"coordinates": [106.8303, -6.1276], "type": "Point"}, "id": "25", "properties": {"In": 0, "Lat": -6.1276, "Lokasi": "Jakarta Utara", "Long": 106.8303, "Nama Halte": "Ancol", "Out": 1, "Rute": "5", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8381, -6.1622, 106.8381, -6.1622], "geometry": {"coordinates": [106.8381, -6.1622], "type": "Point"}, "id": "26", "properties": {"In": 0, "Lat": -6.1622, "Lokasi": "Jakarta Pusat", "Long": 106.8381, "Nama Halte": "Pasar Baru Timur", "Out": 0, "Rute": "5", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8488, -6.1933, 106.8488, -6.1933], "geometry": {"coordinates": [106.8488, -6.1933], "type": "Point"}, "id": "27", "properties": {"In": 1, "Lat": -6.1933, "Lokasi": "Jakarta Pusat", "Long": 106.8488, "Nama Halte": "Salemba UI", "Out": 1, "Rute": "5", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8205, -6.30499, 106.8205, -6.30499], "geometry": {"coordinates": [106.8205, -6.30499], "type": "Point"}, "id": "28", "properties": {"In": 1, "Lat": -6.30499, "Lokasi": "Jakarta Selatan", "Long": 106.8205, "Nama Halte": "Ragunan", "Out": 1, "Rute": "6", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8313, -6.23351, 106.8313, -6.23351], "geometry": {"coordinates": [106.8313, -6.23351], "type": "Point"}, "id": "29", "properties": {"In": 1, "Lat": -6.23351, "Lokasi": "Jakarta Selatan", "Long": 106.8313, "Nama Halte": "Patra Kuningan", "Out": 0, "Rute": "6", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.83218, -6.22084, 106.83218, -6.22084], "geometry": {"coordinates": [106.83218, -6.22084], "type": "Point"}, "id": "30", "properties": {"In": 0, "Lat": -6.22084, "Lokasi": "Jakarta Selatan", "Long": 106.83218, "Nama Halte": "Rasuna Said", "Out": 1, "Rute": "6", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.82776, -6.20321, 106.82776, -6.20321], "geometry": {"coordinates": [106.82776, -6.20321], "type": "Point"}, "id": "31", "properties": {"In": 1, "Lat": -6.20321, "Lokasi": "Jakarta Pusat", "Long": 106.82776, "Nama Halte": "Flyover Kuningan", "Out": 0, "Rute": "6", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.7742, -6.2895, 106.7742, -6.2895], "geometry": {"coordinates": [106.7742, -6.2895], "type": "Point"}, "id": "32", "properties": {"In": 0, "Lat": -6.2895, "Lokasi": "Jakarta Selatan", "Long": 106.7742, "Nama Halte": "Lebak Bulus", "Out": 1, "Rute": "8", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.7836, -6.2672, 106.7836, -6.2672], "geometry": {"coordinates": [106.7836, -6.2672], "type": "Point"}, "id": "33", "properties": {"In": 1, "Lat": -6.2672, "Lokasi": "Jakarta Selatan", "Long": 106.7836, "Nama Halte": "Pondok Indah 2", "Out": 1, "Rute": "8", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.837717, -6.241312, 106.837717, -6.241312], "geometry": {"coordinates": [106.837717, -6.241312], "type": "Point"}, "id": "34", "properties": {"In": 0, "Lat": -6.241312, "Lokasi": "Jakarta Selatan", "Long": 106.837717, "Nama Halte": "Pancoran", "Out": 0, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8308, -6.2393, 106.8308, -6.2393], "geometry": {"coordinates": [106.8308, -6.2393], "type": "Point"}, "id": "35", "properties": {"In": 0, "Lat": -6.2393, "Lokasi": "Jakarta Selatan", "Long": 106.8308, "Nama Halte": "Tegal Parang", "Out": 1, "Rute": "9", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8081, -6.2137, 106.8081, -6.2137], "geometry": {"coordinates": [106.8081, -6.2137], "type": "Point"}, "id": "36", "properties": {"In": 0, "Lat": -6.2137, "Lokasi": "Jakarta Pusat", "Long": 106.8081, "Nama Halte": "Senayan JCC", "Out": 1, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8, -6.2019, 106.8, -6.2019], "geometry": {"coordinates": [106.8, -6.2019], "type": "Point"}, "id": "37", "properties": {"In": 1, "Lat": -6.2019, "Lokasi": "Jakarta Pusat", "Long": 106.8, "Nama Halte": "Petamburan", "Out": 1, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.7929, -6.1763, 106.7929, -6.1763], "geometry": {"coordinates": [106.7929, -6.1763], "type": "Point"}, "id": "38", "properties": {"In": 1, "Lat": -6.1763, "Lokasi": "Jakarta Barat", "Long": 106.7929, "Nama Halte": "Tanjung Duren", "Out": 1, "Rute": "9", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.788583, -6.167393, 106.788583, -6.167393], "geometry": {"coordinates": [106.788583, -6.167393], "type": "Point"}, "id": "39", "properties": {"In": 0, "Lat": -6.167393, "Lokasi": "Jakarta Barat", "Long": 106.788583, "Nama Halte": "Grogol 2", "Out": 0, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.79, -6.1613, 106.79, -6.1613], "geometry": {"coordinates": [106.79, -6.1613], "type": "Point"}, "id": "40", "properties": {"In": 0, "Lat": -6.1613, "Lokasi": "Jakarta Barat", "Long": 106.79, "Nama Halte": "Latumenten St. Grogol", "Out": 0, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.792, -6.1263, 106.792, -6.1263], "geometry": {"coordinates": [106.792, -6.1263], "type": "Point"}, "id": "41", "properties": {"In": 1, "Lat": -6.1263, "Lokasi": "Jakarta Utara", "Long": 106.792, "Nama Halte": "Penjaringan", "Out": 1, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.7895, -6.1156, 106.7895, -6.1156], "geometry": {"coordinates": [106.7895, -6.1156], "type": "Point"}, "id": "42", "properties": {"In": 1, "Lat": -6.1156, "Lokasi": "Jakarta Utara", "Long": 106.7895, "Nama Halte": "Pluit", "Out": 0, "Rute": "9", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.812077, -6.1339, 106.812077, -6.1339], "geometry": {"coordinates": [106.812077, -6.1339], "type": "Point"}, "id": "43", "properties": {"In": 1, "Lat": -6.1339, "Lokasi": "Jakarta Barat", "Long": 106.812077, "Nama Halte": "Museum Fatahillah", "Out": 1, "Rute": "12", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.853732, -6.152216, 106.853732, -6.152216], "geometry": {"coordinates": [106.853732, -6.152216], "type": "Point"}, "id": "44", "properties": {"In": 0, "Lat": -6.152216, "Lokasi": "Jakarta Utara", "Long": 106.853732, "Nama Halte": "Kemayoran Landas Pacu Timur", "Out": 1, "Rute": "12", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.811463, -6.135219, 106.811463, -6.135219], "geometry": {"coordinates": [106.811463, -6.135219], "type": "Point"}, "id": "45", "properties": {"In": 1, "Lat": -6.135219, "Lokasi": "Jakarta Barat", "Long": 106.811463, "Nama Halte": "Kali Besar Barat", "Out": 1, "Rute": "12", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.831074, -6.240215, 106.831074, -6.240215], "geometry": {"coordinates": [106.831074, -6.240215], "type": "Point"}, "id": "46", "properties": {"In": 1, "Lat": -6.240215, "Lokasi": "Jakarta Selatan", "Long": 106.831074, "Nama Halte": "Tendean", "Out": 0, "Rute": "13", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.87359, -6.25035, 106.87359, -6.25035], "geometry": {"coordinates": [106.87359, -6.25035], "type": "Point"}, "id": "68", "properties": {"In": 0, "Lat": -6.25035, "Lokasi": "Jakarta Timur", "Long": 106.87359, "Nama Halte": "Cawang Sentral", "Out": 0, "Rute": "7", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.8663, -6.2625, 106.8663, -6.2625], "geometry": {"coordinates": [106.8663, -6.2625], "type": "Point"}, "id": "70", "properties": {"In": 0, "Lat": -6.2625, "Lokasi": "Jakarta Timur", "Long": 106.8663, "Nama Halte": "PGC", "Out": 1, "Rute": "10", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.866361, -6.262482, 106.866361, -6.262482], "geometry": {"coordinates": [106.866361, -6.262482], "type": "Point"}, "id": "71", "properties": {"In": 1, "Lat": -6.262482, "Lokasi": "Jakarta Timur", "Long": 106.866361, "Nama Halte": "Cililitan", "Out": 0, "Rute": "7", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.799647, -6.125244, 106.799647, -6.125244], "geometry": {"coordinates": [106.799647, -6.125244], "type": "Point"}, "id": "72", "properties": {"In": 1, "Lat": -6.125244, "Lokasi": "Jakarta Utara", "Long": 106.799647, "Nama Halte": "Pluit Selatan", "Out": 1, "Rute": "12", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.783209, -6.238444, 106.783209, -6.238444], "geometry": {"coordinates": [106.783209, -6.238444], "type": "Point"}, "id": "82", "properties": {"In": 0, "Lat": -6.238444, "Lokasi": "Jakarta Selatan", "Long": 106.783209, "Nama Halte": "Kebayoran", "Out": 0, "Rute": "8", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.790716, -6.241862, 106.790716, -6.241862], "geometry": {"coordinates": [106.790716, -6.241862], "type": "Point"}, "id": "83", "properties": {"In": 0, "Lat": -6.241862, "Lokasi": "Jakarta Selatan", "Long": 106.790716, "Nama Halte": "Mayestik", "Out": 1, "Rute": "13", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.888783, -6.149314, 106.888783, -6.149314], "geometry": {"coordinates": [106.888783, -6.149314], "type": "Point"}, "id": "84", "properties": {"In": 1, "Lat": -6.149314, "Lokasi": "Jakarta Utara", "Long": 106.888783, "Nama Halte": "Sunter Boulevard Barat", "Out": 1, "Rute": "12", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.82569, -6.250505, 106.82569, -6.250505], "geometry": {"coordinates": [106.82569, -6.250505], "type": "Point"}, "id": "89", "properties": {"In": 0, "Lat": -6.250505, "Lokasi": "Jakarta Selatan", "Long": 106.82569, "Nama Halte": "Mampang Prapatan", "Out": 0, "Rute": "6", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.828028, -6.23729, 106.828028, -6.23729], "geometry": {"coordinates": [106.828028, -6.23729], "type": "Point"}, "id": "90", "properties": {"In": 0, "Lat": -6.23729, "Lokasi": "Jakarta Selatan", "Long": 106.828028, "Nama Halte": "Simpang Kuningan", "Out": 0, "Rute": "9", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.82814, -6.235831, 106.82814, -6.235831], "geometry": {"coordinates": [106.82814, -6.235831], "type": "Point"}, "id": "91", "properties": {"In": 0, "Lat": -6.235831, "Lokasi": "Jakarta Selatan", "Long": 106.82814, "Nama Halte": "Underpass Kuningan", "Out": 0, "Rute": "6", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.813613327205, -6.22100394773229, 106.813613327205, -6.22100394773229], "geometry": {"coordinates": [106.813613327205, -6.22100394773229], "type": "Point"}, "id": "95", "properties": {"In": 1, "Lat": -6.22100394773229, "Lokasi": "Jakarta Selatan", "Long": 106.813613327205, "Nama Halte": "Semanggi", "Out": 1, "Rute": "9", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.730475382483, -6.15463232190131, 106.730475382483, -6.15463232190131], "geometry": {"coordinates": [106.730475382483, -6.15463232190131], "type": "Point"}, "id": "97", "properties": {"In": 0, "Lat": -6.15463232190131, "Lokasi": "Jakarta Barat", "Long": 106.730475382483, "Nama Halte": "Jembatan Baru", "Out": 0, "Rute": "3", "Tipe": "Halte", "Transit": 1, "__folium_color": "#1d3557"}, "type": "Feature"}, {"bbox": [106.815773299406, -6.21690763636848, 106.815773299406, -6.21690763636848], "geometry": {"coordinates": [106.815773299406, -6.21690763636848], "type": "Point"}, "id": "98", "properties": {"In": 1, "Lat": -6.21690763636848, "Lokasi": "Jakarta Pusat", "Long": 106.815773299406, "Nama Halte": "Bendungan Hilir", "Out": 1, "Rute": "1", "Tipe": "Halte", "Transit": 0, "__folium_color": "#1d3557"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_1e72addeb34beccfd5133860209099c9.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Nama Halte", "Tipe", "Rute", "Lokasi", "In", "Out", "Transit"];
+    let aliases = ["Nama Halte", "Tipe", "Rute", "Lokasi", "In", "Out", "Transit"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1e72addeb34beccfd5133860209099c9.addTo(map_d42eba19eb20f4d693d93123eb24d70b);
+        
+    
+        function geo_json_94e82dc610419e22ee647d13540f8d48_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#e63946", "fillColor": "#e63946", "fillOpacity": 0.5, "weight": 2};
+            }
+        }
+        function geo_json_94e82dc610419e22ee647d13540f8d48_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0.75};
+            }
+        }
+        function geo_json_94e82dc610419e22ee647d13540f8d48_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "#3388ff",
+  "weight": 3,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3388ff",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 5,
+};
+            
+            let style = geo_json_94e82dc610419e22ee647d13540f8d48_styler(feature)
+            Object.assign(opts, style)
+            
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_94e82dc610419e22ee647d13540f8d48_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_94e82dc610419e22ee647d13540f8d48.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_94e82dc610419e22ee647d13540f8d48_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_94e82dc610419e22ee647d13540f8d48 = L.geoJson(null, {
+                onEachFeature: geo_json_94e82dc610419e22ee647d13540f8d48_onEachFeature,
+            
+                style: geo_json_94e82dc610419e22ee647d13540f8d48_styler,
+                pointToLayer: geo_json_94e82dc610419e22ee647d13540f8d48_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_94e82dc610419e22ee647d13540f8d48_add (data) {
+            geo_json_94e82dc610419e22ee647d13540f8d48
+                .addData(data);
+        }
+            geo_json_94e82dc610419e22ee647d13540f8d48_add({"bbox": [106.735160485285, -6.36855459159555, 106.893634836458, -6.10279663325532], "features": [{"bbox": [106.739423274918, -6.10752042885534, 106.739423274918, -6.10752042885534], "geometry": {"coordinates": [106.739423274918, -6.10752042885534], "type": "Point"}, "id": "47", "properties": {"In": 0, "Lat": -6.10752042885534, "Lokasi": "Jakarta Utara", "Long": 106.739423274918, "Nama Halte": "Buddha Tzu Chi", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.741037078782, -6.11077331513391, 106.741037078782, -6.11077331513391], "geometry": {"coordinates": [106.741037078782, -6.11077331513391], "type": "Point"}, "id": "48", "properties": {"In": 0, "Lat": -6.11077331513391, "Lokasi": "Jakarta Utara", "Long": 106.741037078782, "Nama Halte": "Ruko Cordoba 3", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.828447807619, -6.18047332903773, 106.828447807619, -6.18047332903773], "geometry": {"coordinates": [106.828447807619, -6.18047332903773], "type": "Point"}, "id": "49", "properties": {"In": 1, "Lat": -6.18047332903773, "Lokasi": "Jakarta Pusat", "Long": 106.828447807619, "Nama Halte": "Balai Kota 1", "Out": 0, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.790945938052, -6.1153099969656, 106.790945938052, -6.1153099969656], "geometry": {"coordinates": [106.790945938052, -6.1153099969656], "type": "Point"}, "id": "50", "properties": {"In": 0, "Lat": -6.1153099969656, "Lokasi": "Jakarta Utara", "Long": 106.790945938052, "Nama Halte": "Pluit 1", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.739841579784, -6.10745714863399, 106.739841579784, -6.10745714863399], "geometry": {"coordinates": [106.739841579784, -6.10745714863399], "type": "Point"}, "id": "51", "properties": {"In": 0, "Lat": -6.10745714863399, "Lokasi": "Jakarta Utara", "Long": 106.739841579784, "Nama Halte": "PIK Avenue", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.804471009468, -6.12622378307571, 106.804471009468, -6.12622378307571], "geometry": {"coordinates": [106.804471009468, -6.12622378307571], "type": "Point"}, "id": "52", "properties": {"In": 0, "Lat": -6.12622378307571, "Lokasi": "Jakarta Utara", "Long": 106.804471009468, "Nama Halte": "Masjid Luar Batang", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.826485794452, -6.1807054473027, 106.826485794452, -6.1807054473027], "geometry": {"coordinates": [106.826485794452, -6.1807054473027], "type": "Point"}, "id": "53", "properties": {"In": 1, "Lat": -6.1807054473027, "Lokasi": "Jakarta Pusat", "Long": 106.826485794452, "Nama Halte": "Perpustakaan Nasional", "Out": 0, "Rute": "1P", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.805583080588, -6.22452397352938, 106.805583080588, -6.22452397352938], "geometry": {"coordinates": [106.805583080588, -6.22452397352938], "type": "Point"}, "id": "54", "properties": {"In": 0, "Lat": -6.22452397352938, "Lokasi": "Jakarta Pusat", "Long": 106.805583080588, "Nama Halte": "Gelora Bung Karno 1", "Out": 1, "Rute": "1P", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.823023638305, -6.19857733770156, 106.823023638305, -6.19857733770156], "geometry": {"coordinates": [106.823023638305, -6.19857733770156], "type": "Point"}, "id": "55", "properties": {"In": 1, "Lat": -6.19857733770156, "Lokasi": "Jakarta Pusat", "Long": 106.823023638305, "Nama Halte": "Tosari 2", "Out": 0, "Rute": "1P", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.735160485285, -6.18865203314712, 106.735160485285, -6.18865203314712], "geometry": {"coordinates": [106.735160485285, -6.18865203314712], "type": "Point"}, "id": "56", "properties": {"In": 1, "Lat": -6.18865203314712, "Lokasi": "Jakarta Barat", "Long": 106.735160485285, "Nama Halte": "Puri Kembangan", "Out": 1, "Rute": "3E", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.738125220569, -6.18713805642074, 106.738125220569, -6.18713805642074], "geometry": {"coordinates": [106.738125220569, -6.18713805642074], "type": "Point"}, "id": "57", "properties": {"In": 1, "Lat": -6.18713805642074, "Lokasi": "Jakarta Barat", "Long": 106.738125220569, "Nama Halte": "Kantor Walikota Jakarta Barat 1", "Out": 1, "Rute": "3E", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.84854573717, -6.19560267868393, 106.84854573717, -6.19560267868393], "geometry": {"coordinates": [106.84854573717, -6.19560267868393], "type": "Point"}, "id": "58", "properties": {"In": 0, "Lat": -6.19560267868393, "Lokasi": "Jakarta Pusat", "Long": 106.84854573717, "Nama Halte": "YAI", "Out": 1, "Rute": "5A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.851086626247, -6.20980848911503, 106.851086626247, -6.20980848911503], "geometry": {"coordinates": [106.851086626247, -6.20980848911503], "type": "Point"}, "id": "59", "properties": {"In": 1, "Lat": -6.20980848911503, "Lokasi": "Jakarta Selatan", "Long": 106.851086626247, "Nama Halte": "Stasiun Manggarai", "Out": 1, "Rute": "6M", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.823437282484, -6.1989646734543, 106.823437282484, -6.1989646734543], "geometry": {"coordinates": [106.823437282484, -6.1989646734543], "type": "Point"}, "id": "60", "properties": {"In": 0, "Lat": -6.1989646734543, "Lokasi": "Jakarta Pusat", "Long": 106.823437282484, "Nama Halte": "Tosari 1", "Out": 1, "Rute": "9D", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.826171509469, -6.1799929322584, 106.826171509469, -6.1799929322584], "geometry": {"coordinates": [106.826171509469, -6.1799929322584], "type": "Point"}, "id": "61", "properties": {"In": 1, "Lat": -6.1799929322584, "Lokasi": "Jakarta Pusat", "Long": 106.826171509469, "Nama Halte": "IRTI", "Out": 1, "Rute": "BW4", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.81139436714, -6.13533065049068, 106.81139436714, -6.13533065049068], "geometry": {"coordinates": [106.81139436714, -6.13533065049068], "type": "Point"}, "id": "62", "properties": {"In": 1, "Lat": -6.13533065049068, "Lokasi": "Jakarta Barat", "Long": 106.81139436714, "Nama Halte": "Kali Besar Barat 1", "Out": 0, "Rute": "BW9", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.831101145663, -6.3469226834499, 106.831101145663, -6.3469226834499], "geometry": {"coordinates": [106.831101145663, -6.3469226834499], "type": "Point"}, "id": "63", "properties": {"In": 1, "Lat": -6.3469226834499, "Lokasi": "Jakarta Selatan", "Long": 106.831101145663, "Nama Halte": "Universitas Indonesia", "Out": 1, "Rute": "D21", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.774322521113, -6.28921193694535, 106.774322521113, -6.28921193694535], "geometry": {"coordinates": [106.774322521113, -6.28921193694535], "type": "Point"}, "id": "64", "properties": {"In": 1, "Lat": -6.28921193694535, "Lokasi": "Jakarta Selatan", "Long": 106.774322521113, "Nama Halte": "Stasiun MRT Lebak Bulus", "Out": 1, "Rute": "D21", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.787005621112, -6.16631065916213, 106.787005621112, -6.16631065916213], "geometry": {"coordinates": [106.787005621112, -6.16631065916213], "type": "Point"}, "id": "65", "properties": {"In": 1, "Lat": -6.16631065916213, "Lokasi": "Jakarta Barat", "Long": 106.787005621112, "Nama Halte": "Jelambar 1", "Out": 0, "Rute": "S11", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.799560197826, -6.20083733856767, 106.799560197826, -6.20083733856767], "geometry": {"coordinates": [106.799560197826, -6.20083733856767], "type": "Point"}, "id": "66", "properties": {"In": 1, "Lat": -6.20083733856767, "Lokasi": "Jakarta Barat", "Long": 106.799560197826, "Nama Halte": "Akses Bawah Flyover Slipi", "Out": 0, "Rute": "T11", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.787670722962, -6.16940199298984, 106.787670722962, -6.16940199298984], "geometry": {"coordinates": [106.787670722962, -6.16940199298984], "type": "Point"}, "id": "67", "properties": {"In": 0, "Lat": -6.16940199298984, "Lokasi": "Jakarta Barat", "Long": 106.787670722962, "Nama Halte": "Universitas Tarumanegara 2", "Out": 1, "Rute": "S11", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.893634836458, -6.36855459159555, 106.893634836458, -6.36855459159555], "geometry": {"coordinates": [106.893634836458, -6.36855459159555], "type": "Point"}, "id": "69", "properties": {"In": 1, "Lat": -6.36855459159555, "Lokasi": "Jakarta Timur", "Long": 106.893634836458, "Nama Halte": "Cibubur Junction", "Out": 1, "Rute": "7C", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.855902915082, -6.12612461921457, 106.855902915082, -6.12612461921457], "geometry": {"coordinates": [106.855902915082, -6.12612461921457], "type": "Point"}, "id": "73", "properties": {"In": 1, "Lat": -6.12612461921457, "Lokasi": "Jakarta Utara", "Long": 106.855902915082, "Nama Halte": "JIS", "Out": 1, "Rute": "14A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.79843980947, -6.22444785088708, 106.79843980947, -6.22444785088708], "geometry": {"coordinates": [106.79843980947, -6.22444785088708], "type": "Point"}, "id": "74", "properties": {"In": 0, "Lat": -6.22444785088708, "Lokasi": "Jakarta Pusat", "Long": 106.79843980947, "Nama Halte": "Plaza Senayan 1", "Out": 1, "Rute": "8N", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.839296728514, -6.30737614922877, 106.839296728514, -6.30737614922877], "geometry": {"coordinates": [106.839296728514, -6.30737614922877], "type": "Point"}, "id": "75", "properties": {"In": 0, "Lat": -6.30737614922877, "Lokasi": "Jakarta Selatan", "Long": 106.839296728514, "Nama Halte": "Stasiun Tanjung Barat 1", "Out": 1, "Rute": "4B", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.805601453648, -6.22391660659266, 106.805601453648, -6.22391660659266], "geometry": {"coordinates": [106.805601453648, -6.22391660659266], "type": "Point"}, "id": "76", "properties": {"In": 1, "Lat": -6.22391660659266, "Lokasi": "Jakarta Pusat", "Long": 106.805601453648, "Nama Halte": "Gelora Bung Karno 2", "Out": 1, "Rute": "4C", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.800872625947, -6.22737835795558, 106.800872625947, -6.22737835795558], "geometry": {"coordinates": [106.800872625947, -6.22737835795558], "type": "Point"}, "id": "77", "properties": {"In": 1, "Lat": -6.22737835795558, "Lokasi": "Jakarta Pusat", "Long": 106.800872625947, "Nama Halte": "Bundaran Senayan 2", "Out": 0, "Rute": "4C", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.787113316869, -6.16666199276498, 106.787113316869, -6.16666199276498], "geometry": {"coordinates": [106.787113316869, -6.16666199276498], "type": "Point"}, "id": "78", "properties": {"In": 0, "Lat": -6.16666199276498, "Lokasi": "Jakarta Barat", "Long": 106.787113316869, "Nama Halte": "Jelambar 2", "Out": 1, "Rute": "S11", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.813351095975, -6.13695797747594, 106.813351095975, -6.13695797747594], "geometry": {"coordinates": [106.813351095975, -6.13695797747594], "type": "Point"}, "id": "79", "properties": {"In": 1, "Lat": -6.13695797747594, "Lokasi": "Jakarta Barat", "Long": 106.813351095975, "Nama Halte": "Museum Bank Indonesia", "Out": 0, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.741186749946, -6.10279663325532, 106.741186749946, -6.10279663325532], "geometry": {"coordinates": [106.741186749946, -6.10279663325532], "type": "Point"}, "id": "80", "properties": {"In": 1, "Lat": -6.10279663325532, "Lokasi": "Jakarta Utara", "Long": 106.741186749946, "Nama Halte": "Fresh Market PIK", "Out": 0, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.793191062422, -6.24083113666296, 106.793191062422, -6.24083113666296], "geometry": {"coordinates": [106.793191062422, -6.24083113666296], "type": "Point"}, "id": "81", "properties": {"In": 0, "Lat": -6.24083113666296, "Lokasi": "Jakarta Selatan", "Long": 106.793191062422, "Nama Halte": "Mayestik 2", "Out": 1, "Rute": "8E", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.793162656551, -6.17565504301228, 106.793162656551, -6.17565504301228], "geometry": {"coordinates": [106.793162656551, -6.17565504301228], "type": "Point"}, "id": "85", "properties": {"In": 0, "Lat": -6.17565504301228, "Lokasi": "Jakarta Barat", "Long": 106.793162656551, "Nama Halte": "Jln. Gelong Baru Utara", "Out": 1, "Rute": "S11", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.783538024164, -6.26595178926027, 106.783538024164, -6.26595178926027], "geometry": {"coordinates": [106.783538024164, -6.26595178926027], "type": "Point"}, "id": "86", "properties": {"In": 1, "Lat": -6.26595178926027, "Lokasi": "Jakarta Selatan", "Long": 106.783538024164, "Nama Halte": "Metro Pondok Indah", "Out": 0, "Rute": "S21", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.798610452533, -6.24141088552617, 106.798610452533, -6.24141088552617], "geometry": {"coordinates": [106.798610452533, -6.24141088552617], "type": "Point"}, "id": "87", "properties": {"In": 1, "Lat": -6.24141088552617, "Lokasi": "Jakarta Selatan", "Long": 106.798610452533, "Nama Halte": "M Bloc", "Out": 1, "Rute": "S21", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.783806090866, -6.26737642243651, 106.783806090866, -6.26737642243651], "geometry": {"coordinates": [106.783806090866, -6.26737642243651], "type": "Point"}, "id": "88", "properties": {"In": 0, "Lat": -6.26737642243651, "Lokasi": "Jakarta Selatan", "Long": 106.783806090866, "Nama Halte": "Pondok Indah 3", "Out": 1, "Rute": "S21", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.756241451797, -6.11624329980099, 106.756241451797, -6.11624329980099], "geometry": {"coordinates": [106.756241451797, -6.11624329980099], "type": "Point"}, "id": "92", "properties": {"In": 1, "Lat": -6.11624329980099, "Lokasi": "Jakarta Utara", "Long": 106.756241451797, "Nama Halte": "Simpang Mandara Permai 2", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.739432909468, -6.13888798224852, 106.739432909468, -6.13888798224852], "geometry": {"coordinates": [106.739432909468, -6.13888798224852], "type": "Point"}, "id": "93", "properties": {"In": 1, "Lat": -6.13888798224852, "Lokasi": "Jakarta Barat", "Long": 106.739432909468, "Nama Halte": "Sentraland Cengkareng", "Out": 1, "Rute": "3E", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.752909265289, -6.11210530126921, 106.752909265289, -6.11210530126921], "geometry": {"coordinates": [106.752909265289, -6.11210530126921], "type": "Point"}, "id": "94", "properties": {"In": 0, "Lat": -6.11210530126921, "Lokasi": "Jakarta Utara", "Long": 106.752909265289, "Nama Halte": "RS PIK 1", "Out": 1, "Rute": "1A", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}, {"bbox": [106.738095621112, -6.18716999868682, 106.738095621112, -6.18716999868682], "geometry": {"coordinates": [106.738095621112, -6.18716999868682], "type": "Point"}, "id": "96", "properties": {"In": 0, "Lat": -6.18716999868682, "Lokasi": "Jakarta Barat", "Long": 106.738095621112, "Nama Halte": "Jalan Puri Harum", "Out": 1, "Rute": "3E", "Tipe": "Bus Stop", "Transit": 0, "__folium_color": "#e63946"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_94e82dc610419e22ee647d13540f8d48.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Nama Halte", "Tipe", "Rute", "Lokasi", "In", "Out", "Transit"];
+    let aliases = ["Nama Halte", "Tipe", "Rute", "Lokasi", "In", "Out", "Transit"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_94e82dc610419e22ee647d13540f8d48.addTo(map_d42eba19eb20f4d693d93123eb24d70b);
+        
+    
+            var layer_control_1881c98980190ce2cf89246808d7d2fe_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_0fb29420dbe472befc8681776d74b416,
+                },
+                overlays :  {
+                    "Batas Wilayah DKI Jakarta" : geo_json_5a15d1abdfae93bcf3e554e996416e34,
+                    "Halte (60)" : geo_json_1e72addeb34beccfd5133860209099c9,
+                    "Bus Stop (39)" : geo_json_94e82dc610419e22ee647d13540f8d48,
+                },
+            };
+            let layer_control_1881c98980190ce2cf89246808d7d2fe = L.control.layers(
+                layer_control_1881c98980190ce2cf89246808d7d2fe_layers.base_layers,
+                layer_control_1881c98980190ce2cf89246808d7d2fe_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_d42eba19eb20f4d693d93123eb24d70b);
+
+        
+</script>
+</html>
